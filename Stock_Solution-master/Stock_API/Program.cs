@@ -19,20 +19,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-//builder.Services.AddControllers();
-builder.Services.AddControllers(options =>
-{
-    options.OutputFormatters.RemoveType<SystemTextJsonOutputFormatter>();
-    options.OutputFormatters.Add(new SystemTextJsonOutputFormatter
-            (new JsonSerializerOptions(JsonSerializerDefaults.Web)
-            {
-                ReferenceHandler = ReferenceHandler.IgnoreCycles,
-                //ContractResolver=new CamelCasePropertyNamesContractResolver()
-                PropertyNameCaseInsensitive = false,
-                PropertyNamingPolicy = null,
-                WriteIndented = true,
-            }));
-});
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+        options.JsonSerializerOptions.PropertyNameCaseInsensitive = false;
+        options.JsonSerializerOptions.PropertyNamingPolicy = null;
+        options.JsonSerializerOptions.WriteIndented = true;
+    });
 
 builder.Services.AddDbContextPool<StockModel>(op => {
     op.UseSqlServer(builder.Configuration.GetConnectionString("DbStockModel"),

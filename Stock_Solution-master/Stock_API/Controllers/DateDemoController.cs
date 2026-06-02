@@ -17,6 +17,7 @@ using System.Data.OleDb;
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Runtime.Serialization;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Web.Http.Results;
 
@@ -85,6 +86,7 @@ namespace Stock_API.Controllers
             }
         }
         [HttpPost("ImportExcelFile")]
+        [SupportedOSPlatform("windows")]
         public JsonResult ImportExcelFile(IFormFile formFile)
         {
             string successmsg = "";
