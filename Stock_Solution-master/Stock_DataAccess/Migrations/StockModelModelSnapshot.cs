@@ -579,15 +579,12 @@ namespace Stock_DataAccess.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
                     b.Property<string>("Address")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("City")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Country")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CreatedBy")
@@ -603,34 +600,27 @@ namespace Stock_DataAccess.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("CustomerType")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FirstName")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<string>("LastName")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Notes")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("State")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UpdatedBy")
@@ -640,7 +630,6 @@ namespace Stock_DataAccess.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ZipCode")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -1504,23 +1493,11 @@ namespace Stock_DataAccess.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<decimal>("Boxqty")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("BrandId")
-                        .HasColumnType("int");
-
                     b.Property<int>("CatId")
                         .HasColumnType("int");
 
-                    b.Property<string>("ChasisNo")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Color")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CreatedBy")
@@ -1533,15 +1510,6 @@ namespace Stock_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Discountamount")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("Discountrate")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("EngineNo")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("EntryBy")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -1549,20 +1517,8 @@ namespace Stock_DataAccess.Migrations
                     b.Property<DateTime>("EntryDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("FuelType")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
-
-                    b.Property<int>("Mileage")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MimumQuantity")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ModelNo")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -1571,27 +1527,8 @@ namespace Stock_DataAccess.Migrations
                     b.Property<decimal>("PurchasePrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("Reorderlevel")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("SalesPrice")
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("Sku")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<int>("StockQty")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UnitId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("UnitName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UpdatedBy")
                         .HasColumnType("nvarchar(max)");
@@ -1599,28 +1536,7 @@ namespace Stock_DataAccess.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<decimal>("Vatamount")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("Vatrate")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("VehicleName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("inBranchsId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("insId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("CatId");
-
-                    b.HasIndex("inBranchsId");
-
-                    b.HasIndex("insId");
 
                     b.ToTable("Products");
                 });
@@ -2887,37 +2803,10 @@ namespace Stock_DataAccess.Migrations
                     b.Navigation("Institute");
                 });
 
-            modelBuilder.Entity("Stock_DataAccess.Models.Product", b =>
-                {
-                    b.HasOne("Stock_DataAccess.Models.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CatId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Stock_DataAccess.Models.InsBranch", "InsBranch")
-                        .WithMany()
-                        .HasForeignKey("inBranchsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Stock_DataAccess.Models.Institute", "Institute")
-                        .WithMany()
-                        .HasForeignKey("insId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Category");
-
-                    b.Navigation("InsBranch");
-
-                    b.Navigation("Institute");
-                });
-
             modelBuilder.Entity("Stock_DataAccess.Models.PurchaseDetails", b =>
                 {
                     b.HasOne("Stock_DataAccess.Models.Product", "Product")
-                        .WithMany("PurchaseDetails")
+                        .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -3007,7 +2896,7 @@ namespace Stock_DataAccess.Migrations
                         .IsRequired();
 
                     b.HasOne("Stock_DataAccess.Models.Product", "Product")
-                        .WithMany("SalesDetails")
+                        .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -3166,13 +3055,6 @@ namespace Stock_DataAccess.Migrations
             modelBuilder.Entity("Stock_DataAccess.Models.Producer", b =>
                 {
                     b.Navigation("Movies");
-                });
-
-            modelBuilder.Entity("Stock_DataAccess.Models.Product", b =>
-                {
-                    b.Navigation("PurchaseDetails");
-
-                    b.Navigation("SalesDetails");
                 });
 
             modelBuilder.Entity("Stock_DataAccess.Models.Purchasemaster", b =>
