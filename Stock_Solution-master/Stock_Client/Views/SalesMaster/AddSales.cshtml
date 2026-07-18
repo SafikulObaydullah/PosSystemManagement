@@ -1,4 +1,5 @@
-﻿
+﻿@model Stock_DataAccess.ViewModel.SalesMasterVMS
+
 @{
     ViewData["Title"] = "AddSales";
     Layout = "~/Views/Shared/PrivateLayout.cshtml";
@@ -12,196 +13,889 @@
                 <h6>Add your new sale</h6>
             </div>
         </div>
+
         <div class="card">
             <div class="card-body">
-                <div class="row">
-                    <div class="col-lg-3 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Customer</label>
-                            <div class="row">
-                                <div class="col-lg-10 col-sm-10 col-10">
-                                    <select class="select">
-                                        <option>Choose</option>
-                                        <option>Customer Name</option>
-                                    </select>
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Success!</strong> @TempData["Success"]
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong>Error!</strong> @TempData["Error"]
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                }
+
+                <form id="salesForm" method="post" asp-action="SaveSales">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Header Information -->
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Invoice No</label>
+                                <input type="text" class="form-control" asp-for="InvoiceNo" readonly>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Sale Date</label>
+                                <div class="input-groupicon">
+                                    <input type="text" class="form-control datetimepicker" asp-for="SalesDate" placeholder="Choose Date">
+                                    <a class="addonset">
+                                        <img src="assets/img/icons/calendars.svg" alt="img">
+                                    </a>
                                 </div>
-                                <div class="col-lg-2 col-sm-2 col-2 ps-0">
-                                    <div class="add-icon">
-                                        <span><img src="assets/img/icons/plus1.svg" alt="img"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Voucher Type</label>
+                                @Html.DropDownListFor(m => m.VoucherTypeID, (SelectList)ViewBag.VoucherTypeID, "Choose", new { @class = "select form-control" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Payment Mode</label>
+                                @Html.DropDownListFor(m => m.PaymodeID, (SelectList)ViewBag.PaymodeID, "Choose", new { @class = "select form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Customer</label>
+                                <div class="row">
+                                    <div class="col-lg-10 col-sm-10 col-10">
+                                        @Html.DropDownListFor(m => m.CustomerId, (SelectList)ViewBag.CustomerID, "Choose", new { @class = "select form-control", id = "customerDropdown" })
+                                    </div>
+                                    <div class="col-lg-2 col-sm-2 col-2 ps-0">
+                                        <div class="add-icon" onclick="openCustomerModal()">
+                                            <span><img src="assets/img/icons/plus1.svg" alt="img"></span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Customer</label>
-                            <div class="input-groupicon">
-                                <input type="text" placeholder="Choose Date" class="datetimepicker">
-                                <a class="addonset">
-                                    <img src="assets/img/icons/calendars.svg" alt="img">
-                                </a>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Supplier</label>
+                                @Html.DropDownListFor(m => m.SupplierId, (SelectList)ViewBag.SupplierID, "Choose", new { @class = "select form-control" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="select form-control" asp-for="Status">
+                                    <option value="">Choose Status</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Inprogress">Inprogress</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Supplier</label>
-                            <select class="select">
-                                <option>Choose</option>
-                                <option>Supplier Name</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-12 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Product Name</label>
-                            <div class="input-groupicon">
-                                <input type="text" placeholder="Please type product code and select...">
-                                <div class="addonset">
-                                    <img src="assets/img/icons/scanners.svg" alt="img">
+
+                    <!-- Product Search -->
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 col-12">
+                            <div class="form-group">
+                                <label>Product Search</label>
+                                <div class="input-groupicon">
+                                    <input type="text" id="productSearch" class="form-control" placeholder="Type product code or name to search..." autocomplete="off">
+                                    <div class="addonset">
+                                        <img src="assets/img/icons/scanners.svg" alt="img">
+                                    </div>
+                                </div>
+                                <div id="suggestionsContainer" class="suggestions-box" style="display: none;">
+                                    <ul id="suggestionsList" class="list-group"></ul>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="table-responsive mb-3">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Product Name</th>
-                                    <th>QTY</th>
-                                    <th>Price</th>
-                                    <th>Discount</th>
-                                    <th>Tax</th>
-                                    <th>Subtotal</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td class="productimgname">
-                                        <a class="product-img">
-                                            <img src="assets/img/product/product7.jpg" alt="product">
-                                        </a>
-                                        <a href="javascript:void(0);">Apple Earpods</a>
-                                    </td>
-                                    <td>1.00</td>
-                                    <td>15000.00</td>
-                                    <td>0.00</td>
-                                    <td>0.00</td>
-                                    <td>1500.00</td>
-                                    <td>
-                                        <a href="javascript:void(0);" class="delete-set"><img src="assets/img/icons/delete.svg" alt="svg"></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td class="productimgname">
-                                        <a class="product-img">
-                                            <img src="assets/img/product/product8.jpg" alt="product">
-                                        </a>
-                                        <a href="javascript:void(0);">iPhone 11</a>
-                                    </td>
-                                    <td>1.00</td>
-                                    <td>1500.00</td>
-                                    <td>0.00</td>
-                                    <td>0.00</td>
-                                    <td>1500.00</td>
-                                    <td>
-                                        <a href="javascript:void(0);" class="delete-set"><img src="assets/img/icons/delete.svg" alt="svg"></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td class="productimgname">
-                                        <a class="product-img">
-                                            <img src="assets/img/product/product1.jpg" alt="product">
-                                        </a>
-                                        <a href="javascript:void(0);">Macbook pro</a>
-                                    </td>
-                                    <td>1.00</td>
-                                    <td>1500.00</td>
-                                    <td>0.00</td>
-                                    <td>0.00</td>
-                                    <td>1500.00</td>
-                                    <td>
-                                        <a href="javascript:void(0);" class="delete-set"><img src="assets/img/icons/delete.svg" alt="svg"></a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-3 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Order Tax</label>
-                            <input type="text">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Discount</label>
-                            <input type="text">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Shipping</label>
-                            <input type="text">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 col-12">
-                        <div class="form-group">
-                            <label>Status</label>
-                            <select class="select">
-                                <option>Choose Status</option>
-                                <option>Completed</option>
-                                <option>Inprogress</option>
-                            </select>
-                        </div>
-                    </div>
+
+                    <!-- Products Table -->
                     <div class="row">
-                        <div class="col-lg-6 ">
+                        <div class="table-responsive mb-3">
+                            <table class="table table-bordered" id="productTable">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th style="width:50px">#</th>
+                                        <th>Product Name</th>
+                                        <th style="width:100px">QTY</th>
+                                        <th style="width:120px">Price</th>
+                                        <th style="width:100px">Discount %</th>
+                                        <th style="width:100px">Tax %</th>
+                                        <th style="width:120px">Subtotal</th>
+                                        <th style="width:60px">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTableBody">
+                                    @if (Model.SalesDetails != null && Model.SalesDetails.Any())
+                                    {
+                                        int index = 1;
+                                        foreach (var item in Model.SalesDetails)
+                                        {
+                                            <tr data-product-id="@item.ProductId">
+                                                <td>@index</td>
+                                                <td class="productimgname">
+                                                    <a class="product-img">
+                                                        <img src="@(item.ImageUrl ?? "assets/img/product/default.jpg")" alt="@item.ProductName">
+                                                    </a>
+                                                    <a href="javascript:void(0);">@item.ProductName</a>
+                                                    <input type="hidden" name="SalesDetails[@(index-1)].ProductId" value="@item.ProductId" />
+                                                    <input type="hidden" name="SalesDetails[@(index-1)].ProductName" value="@item.ProductName" />
+                                                </td>
+                                                <td>
+                                                    <input type="number" class="form-control quantity-input"
+                                                           name="SalesDetails[@(index-1)].UnitQty"
+                                                           value="@item.UnitQty" min="1" step="0.01"
+                                                           data-price="@item.UnitPrice"
+                                                           data-product-id="@item.ProductId">
+                                                </td>
+                                                <td>
+                                                    <input type="number" class="form-control price-input"
+                                                           name="SalesDetails[@(index-1)].UnitPrice"
+                                                           value="@item.UnitPrice" min="0" step="0.01">
+                                                </td>
+                                                <td>
+                                                    <input type="number" class="form-control discount-input"
+                                                           name="SalesDetails[@(index-1)].Discount"
+                                                           value="@item.Discount" min="0" max="100" step="0.01">
+                                                </td>
+                                                <td>
+                                                    <input type="number" class="form-control tax-input"
+                                                           name="SalesDetails[@(index-1)].Tax"
+                                                           value="@item.Tax" min="0" max="100" step="0.01">
+                                                </td>
+                                                <td class="subtotal-cell">
+                                                    <input type="hidden" name="SalesDetails[@(index-1)].Subtotal"
+                                                           class="subtotal-hidden" value="@item.Subtotal">
+                                                    @item.Subtotal.ToString("N2")
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="delete-product text-danger">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            index++;
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="text-center">
+                                <button type="button" class="btn btn-info btn-sm" onclick="addEmptyRow()">
+                                    <i class="fas fa-plus"></i> Add Product
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Order Tax %</label>
+                                <input type="number" class="form-control" asp-for="OrderTax"
+                                       id="orderTax" step="0.01" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Discount %</label>
+                                <input type="number" class="form-control" asp-for="Discount"
+                                       id="orderDiscount" step="0.01" min="0" max="100" value="0">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Shipping</label>
+                                <input type="number" class="form-control" asp-for="Shipping"
+                                       id="shippingCost" step="0.01" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label>Remarks</label>
+                                <input type="text" class="form-control" asp-for="Remarks" placeholder="Additional notes">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="row">
+                        <div class="col-lg-6">
                             <div class="total-order w-100 max-widthauto m-auto mb-4">
                                 <ul>
                                     <li>
-                                        <h4>Order Tax</h4>
-                                        <h5>$ 0.00 (0.00%)</h5>
+                                        <h4>Subtotal</h4>
+                                        <h5 id="displaySubtotal">$ 0.00</h5>
                                     </li>
                                     <li>
-                                        <h4>Discount	</h4>
-                                        <h5>$ 0.00</h5>
+                                        <h4>Order Tax</h4>
+                                        <h5 id="displayOrderTax">$ 0.00 (0.00%)</h5>
+                                    </li>
+                                    <li>
+                                        <h4>Discount</h4>
+                                        <h5 id="displayOrderDiscount">$ 0.00</h5>
                                     </li>
                                 </ul>
                             </div>
                         </div>
-                        <div class="col-lg-6 ">
+                        <div class="col-lg-6">
                             <div class="total-order w-100 max-widthauto m-auto mb-4">
                                 <ul>
                                     <li>
                                         <h4>Shipping</h4>
-                                        <h5>$ 0.00</h5>
+                                        <h5 id="displayShipping">$ 0.00</h5>
+                                    </li>
+                                    <li>
+                                        <h4>Tax Amount</h4>
+                                        <h5 id="displayTaxAmount">$ 0.00</h5>
                                     </li>
                                     <li class="total">
                                         <h4>Grand Total</h4>
-                                        <h5>$ 0.00</h5>
+                                        <h5 id="grandTotal">$ 0.00</h5>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-12">
-                        <a href="javascript:void(0);" class="btn btn-submit me-2">Submit</a>
-                        <a href="javascript:void(0);" class="btn btn-cancel">Cancel</a>
+
+                    <!-- Action Buttons -->
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <button type="submit" class="btn btn-submit me-2">
+                                <i class="fas fa-save"></i> Submit
+                            </button>
+                            <button type="button" class="btn btn-cancel" onclick="resetForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="window.print()">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Customer Modal -->
+<div class="modal fade" id="customerModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Customer</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Customer Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="newCustomerName" placeholder="Enter customer name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="newCustomerEmail" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" class="form-control" id="newCustomerPhone" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea class="form-control" id="newCustomerAddress" rows="2" placeholder="Enter address"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="saveCustomer()">Save Customer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        .suggestions-box {
+            position: absolute;
+            width: 100%;
+            max-height: 300px;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+            .suggestions-box ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+                .suggestions-box ul li {
+                    padding: 10px 15px;
+                    cursor: pointer;
+                    border-bottom: 1px solid #f0f0f0;
+                    display: flex;
+                    align-items: center;
+                }
+
+                    .suggestions-box ul li:hover {
+                        background-color: #f5f5f5;
+                    }
+
+                    .suggestions-box ul li img {
+                        width: 40px;
+                        height: 40px;
+                        object-fit: cover;
+                        margin-right: 10px;
+                        border-radius: 4px;
+                    }
+
+                    .suggestions-box ul li .product-info {
+                        flex: 1;
+                    }
+
+                        .suggestions-box ul li .product-info .name {
+                            font-weight: 500;
+                        }
+
+                        .suggestions-box ul li .product-info .code {
+                            font-size: 12px;
+                            color: #666;
+                        }
+
+                    .suggestions-box ul li .product-price {
+                        font-weight: 600;
+                        color: #2196F3;
+                    }
+
+        .quantity-input, .price-input, .discount-input, .tax-input {
+            width: 100% !important;
+            min-width: 60px;
+        }
+
+        .productimgname {
+            display: flex;
+            align-items: center;
+        }
+
+            .productimgname .product-img {
+                margin-right: 10px;
+            }
+
+                .productimgname .product-img img {
+                    width: 40px;
+                    height: 40px;
+                    object-fit: cover;
+                    border-radius: 4px;
+                }
+
+        .total-order ul {
+            list-style: none;
+            padding: 0;
+        }
+
+            .total-order ul li {
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+                .total-order ul li.total {
+                    font-weight: bold;
+                    font-size: 1.1em;
+                    border-bottom: 2px solid #2196F3;
+                }
+
+        .input-groupicon {
+            position: relative;
+        }
+
+            .input-groupicon .addonset {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+            }
+
+        .add-icon {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding-top: 8px;
+        }
+
+        .btn-submit {
+            background: #2196F3;
+            color: white;
+        }
+
+            .btn-submit:hover {
+                background: #1976D2;
+                color: white;
+            }
+
+        .btn-cancel {
+            background: #f44336;
+            color: white;
+        }
+
+            .btn-cancel:hover {
+                background: #d32f2f;
+                color: white;
+            }
+
+        .max-widthauto {
+            max-width: 100%;
+        }
+
+        .select {
+            width: 100%;
+        }
+
+        .table th {
+            white-space: nowrap;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            initializeSalesForm();
+            calculateGrandTotal();
+        });
+
+        function initializeSalesForm() {
+            let searchTimeout;
+
+            // Product search with debounce
+            $('#productSearch').on('input', function() {
+                clearTimeout(searchTimeout);
+                const searchTerm = $(this).val().trim();
+
+                if (searchTerm.length >= 2) {
+                    searchTimeout = setTimeout(() => {
+                        searchProducts(searchTerm);
+                    }, 300);
+                } else {
+                    $('#suggestionsContainer').hide();
+                }
+            });
+
+            // Close suggestions on outside click
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('#productSearch, #suggestionsContainer').length) {
+                    $('#suggestionsContainer').hide();
+                }
+            });
+
+            // Handle ESC key to close suggestions
+            $(document).on('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    $('#suggestionsContainer').hide();
+                }
+            });
+
+            // Calculate row totals on change
+            $(document).on('change keyup', '.quantity-input, .price-input, .discount-input, .tax-input', function() {
+                updateRowSubtotal($(this).closest('tr'));
+                calculateGrandTotal();
+            });
+
+            // Delete product
+            $(document).on('click', '.delete-product', function() {
+                if ($('#productTableBody tr').length <= 1) {
+                    alert('You must have at least one product in the list.');
+                    return;
+                }
+                if (confirm('Are you sure you want to remove this product?')) {
+                    $(this).closest('tr').remove();
+                    renumberRows();
+                    calculateGrandTotal();
+                }
+            });
+
+            // Order totals change
+            $('#orderTax, #orderDiscount, #shippingCost').on('change keyup', function() {
+                calculateGrandTotal();
+            });
+
+            // Initialize date picker
+            if ($.fn.datetimepicker) {
+                $('.datetimepicker').datetimepicker({
+                    format: 'YYYY-MM-DD',
+                    useCurrent: false
+                });
+            }
+        }
+
+        // Search Products
+        function searchProducts(searchTerm) {
+            $.ajax({
+                url: '@Url.Action("GetProductsBySearch", "Sales")',
+                type: 'GET',
+                data: { searchTerm: searchTerm },
+                success: function(data) {
+                    displaySuggestions(data);
+                },
+                error: function() {
+                    console.error('Error searching products');
+                }
+            });
+        }
+
+        // Display Suggestions
+        function displaySuggestions(products) {
+            const container = $('#suggestionsContainer');
+            const list = $('#suggestionsList');
+
+            if (!products || products.length === 0) {
+                list.html('<li class="list-group-item text-muted">No products found</li>');
+                container.show();
+                return;
+            }
+
+            let html = '';
+            products.forEach(function(product) {
+                html += `
+                    <li onclick="addProductToTable(${JSON.stringify(product).replace(/"/g, '&quot;')})">
+                        <img src="${product.imageUrl || 'assets/img/product/default.jpg'}" alt="${product.name}">
+                        <div class="product-info">
+                            <div class="name">${product.name}</div>
+                            <div class="code">Code: ${product.code || 'N/A'}</div>
+                        </div>
+                        <div class="product-price">$${parseFloat(product.price).toFixed(2)}</div>
+                    </li>
+                `;
+            });
+
+            list.html(html);
+            container.show();
+        }
+
+        // Add Product to Table
+        function addProductToTable(product) {
+            // Check if product already exists
+            if ($(`#productTableBody tr[data-product-id="${product.id}"]`).length > 0) {
+                alert('This product is already in the list.');
+                $('#suggestionsContainer').hide();
+                $('#productSearch').val('');
+                return;
+            }
+
+            const rowCount = $('#productTableBody tr').length + 1;
+            const rowIndex = $('#productTableBody tr').length;
+
+            const row = `
+                <tr data-product-id="${product.id}">
+                    <td>${rowCount}</td>
+                    <td class="productimgname">
+                        <a class="product-img">
+                            <img src="${product.imageUrl || 'assets/img/product/default.jpg'}" alt="${product.name}">
+                        </a>
+                        <a href="javascript:void(0);">${product.name}</a>
+                        <input type="hidden" name="SalesDetails[${rowIndex}].ProductId" value="${product.id}" />
+                        <input type="hidden" name="SalesDetails[${rowIndex}].ProductName" value="${product.name}" />
+                    </td>
+                    <td>
+                        <input type="number" class="form-control quantity-input"
+                               name="SalesDetails[${rowIndex}].UnitQty"
+                               value="1" min="1" step="0.01"
+                               data-price="${product.price}"
+                               data-product-id="${product.id}">
+                    </td>
+                    <td>
+                        <input type="number" class="form-control price-input"
+                               name="SalesDetails[${rowIndex}].UnitPrice"
+                               value="${product.price}" min="0" step="0.01">
+                    </td>
+                    <td>
+                        <input type="number" class="form-control discount-input"
+                               name="SalesDetails[${rowIndex}].Discount"
+                               value="0" min="0" max="100" step="0.01">
+                    </td>
+                    <td>
+                        <input type="number" class="form-control tax-input"
+                               name="SalesDetails[${rowIndex}].Tax"
+                               value="0" min="0" max="100" step="0.01">
+                    </td>
+                    <td class="subtotal-cell">
+                        <input type="hidden" name="SalesDetails[${rowIndex}].Subtotal"
+                               class="subtotal-hidden" value="${product.price}">
+                        ${parseFloat(product.price).toFixed(2)}
+                    </td>
+                    <td>
+                        <a href="javascript:void(0);" class="delete-product text-danger">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            `;
+
+            $('#productTableBody').append(row);
+            $('#suggestionsContainer').hide();
+            $('#productSearch').val('');
+            calculateGrandTotal();
+        }
+
+        // Add empty row
+        function addEmptyRow() {
+            const rowCount = $('#productTableBody tr').length + 1;
+            const rowIndex = $('#productTableBody tr').length;
+
+            const row = `
+                <tr data-product-id="0">
+                    <td>${rowCount}</td>
+                    <td>
+                        <select class="form-control product-select"
+                                onchange="selectProduct(this)"
+                                data-rowindex="${rowIndex}">
+                            <option value="">-- Select Product --</option>
+                        </select>
+                        <input type="hidden" name="SalesDetails[${rowIndex}].ProductId" class="product-id-hidden" value="0" />
+                        <input type="hidden" name="SalesDetails[${rowIndex}].ProductName" class="product-name-hidden" value="" />
+                    </td>
+                    <td>
+                        <input type="number" class="form-control quantity-input"
+                               name="SalesDetails[${rowIndex}].UnitQty"
+                               value="1" min="1" step="0.01" data-price="0">
+                    </td>
+                    <td>
+                        <input type="number" class="form-control price-input"
+                               name="SalesDetails[${rowIndex}].UnitPrice"
+                               value="0" min="0" step="0.01">
+                    </td>
+                    <td>
+                        <input type="number" class="form-control discount-input"
+                               name="SalesDetails[${rowIndex}].Discount"
+                               value="0" min="0" max="100" step="0.01">
+                    </td>
+                    <td>
+                        <input type="number" class="form-control tax-input"
+                               name="SalesDetails[${rowIndex}].Tax"
+                               value="0" min="0" max="100" step="0.01">
+                    </td>
+                    <td class="subtotal-cell">
+                        <input type="hidden" name="SalesDetails[${rowIndex}].Subtotal"
+                               class="subtotal-hidden" value="0">
+                        0.00
+                    </td>
+                    <td>
+                        <a href="javascript:void(0);" class="delete-product text-danger">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            `;
+
+            $('#productTableBody').append(row);
+            loadProductsForDropdown();
+            calculateGrandTotal();
+        }
+
+        // Load products for dropdown
+        function loadProductsForDropdown() {
+            $.ajax({
+                url: '@Url.Action("GetProducts", "Sales")',
+                type: 'GET',
+                success: function(data) {
+                    $('.product-select').each(function() {
+                        const select = $(this);
+                        const currentVal = select.val();
+                        select.empty();
+                        select.append('<option value="">-- Select Product --</option>');
+                        data.forEach(function(product) {
+                            select.append(`<option value="${product.id}" data-price="${product.price}">${product.name}</option>`);
+                        });
+                        if (currentVal) {
+                            select.val(currentVal);
+                        }
+                    });
+                }
+            });
+        }
+
+        // Select product from dropdown
+        function selectProduct(element) {
+            const select = $(element);
+            const row = select.closest('tr');
+            const productId = select.val();
+            const price = select.find('option:selected').data('price') || 0;
+            const productName = select.find('option:selected').text();
+
+            row.find('.product-id-hidden').val(productId);
+            row.find('.product-name-hidden').val(productName);
+            row.find('.price-input').val(price);
+            row.find('.quantity-input').data('price', price);
+
+            updateRowSubtotal(row);
+            calculateGrandTotal();
+        }
+
+        // Update Row Subtotal
+        function updateRowSubtotal(row) {
+            const quantity = parseFloat(row.find('.quantity-input').val()) || 0;
+            const price = parseFloat(row.find('.price-input').val()) || 0;
+            const discount = parseFloat(row.find('.discount-input').val()) || 0;
+            const tax = parseFloat(row.find('.tax-input').val()) || 0;
+
+            let subtotal = quantity * price;
+            const discountAmount = subtotal * (discount / 100);
+            subtotal = subtotal - discountAmount;
+            const taxAmount = subtotal * (tax / 100);
+            subtotal = subtotal + taxAmount;
+
+            row.find('.subtotal-cell').html(`
+                <input type="hidden" name="${row.find('.subtotal-hidden').attr('name')}"
+                       class="subtotal-hidden" value="${subtotal.toFixed(2)}">
+                ${subtotal.toFixed(2)}
+            `);
+        }
+
+        // Calculate Grand Total
+        function calculateGrandTotal() {
+            let subtotal = 0;
+
+            $('#productTableBody tr').each(function() {
+                const subtotalText = $(this).find('.subtotal-cell').text().trim();
+                const subtotalVal = parseFloat(subtotalText) || 0;
+                subtotal += subtotalVal;
+            });
+
+            const orderTaxPercent = parseFloat($('#orderTax').val()) || 0;
+            const orderDiscountPercent = parseFloat($('#orderDiscount').val()) || 0;
+            const shipping = parseFloat($('#shippingCost').val()) || 0;
+
+            const taxAmount = subtotal * (orderTaxPercent / 100);
+            const discountAmount = subtotal * (orderDiscountPercent / 100);
+            const grandTotal = subtotal + taxAmount - discountAmount + shipping;
+
+            // Update display
+            $('#displaySubtotal').text(`$ ${subtotal.toFixed(2)}`);
+            $('#displayOrderTax').text(`$ ${taxAmount.toFixed(2)} (${orderTaxPercent.toFixed(2)}%)`);
+            $('#displayOrderDiscount').text(`$ ${discountAmount.toFixed(2)}`);
+            $('#displayShipping').text(`$ ${shipping.toFixed(2)}`);
+            $('#displayTaxAmount').text(`$ ${taxAmount.toFixed(2)}`);
+            $('#grandTotal').text(`$ ${grandTotal.toFixed(2)}`);
+
+            // Update hidden fields
+            $('input[name="GrandTotal"]').val(grandTotal);
+        }
+
+        // Renumber rows
+        function renumberRows() {
+            $('#productTableBody tr').each(function(index) {
+                $(this).find('td:first').text(index + 1);
+                // Update name attributes with new index
+                const inputs = $(this).find('input');
+                inputs.each(function() {
+                    const name = $(this).attr('name');
+                    if (name) {
+                        const newName = name.replace(/\[(\d+)\]/, `[${index}]`);
+                        $(this).attr('name', newName);
+                    }
+                });
+            });
+        }
+
+        // Reset Form
+        function resetForm() {
+            if (confirm('Are you sure you want to reset the form?')) {
+                $('#productTableBody tr:not(:first)').remove();
+                $('#productTableBody tr:first').find('input').val('');
+                $('#productSearch').val('');
+                $('#orderTax').val(0);
+                $('#orderDiscount').val(0);
+                $('#shippingCost').val(0);
+                $('#remarks').val('');
+                $('#customerDropdown').val('');
+                calculateGrandTotal();
+            }
+        }
+
+        // Customer Modal Functions
+        function openCustomerModal() {
+            $('#customerModal').modal('show');
+        }
+
+        function saveCustomer() {
+            const name = $('#newCustomerName').val().trim();
+            const email = $('#newCustomerEmail').val().trim();
+            const phone = $('#newCustomerPhone').val().trim();
+            const address = $('#newCustomerAddress').val().trim();
+
+            if (!name) {
+                alert('Please enter customer name');
+                return;
+            }
+
+            const customer = {
+                Name: name,
+                Email: email,
+                Phone: phone,
+                Address: address
+            };
+
+            $.ajax({
+                url: '@Url.Action("SaveCustomer", "Sales")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(customer),
+                success: function(response) {
+                    if (response.success) {
+                        alert('Customer added successfully!');
+                        $('#customerModal').modal('hide');
+                        refreshCustomers();
+                        $('#newCustomerName, #newCustomerEmail, #newCustomerPhone, #newCustomerAddress').val('');
+                    } else {
+                        alert('Failed to save customer: ' + response.message);
+                    }
+                },
+                error: function() {
+                    alert('Error saving customer');
+                }
+            });
+        }
+
+        function refreshCustomers() {
+            $.ajax({
+                url: '@Url.Action("GetCustomers", "Sales")',
+                type: 'GET',
+                success: function(data) {
+                    const dropdown = $('#customerDropdown');
+                    dropdown.empty();
+                    dropdown.append('<option value="">Choose</option>');
+                    data.forEach(function(customer) {
+                        dropdown.append(`<option value="${customer.id}">${customer.name}</option>`);
+                    });
+                }
+            });
+        }
+    </script>
+}

@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="~/assets/plugins/fontawesome/css/all.min.css">
 
 <link rel="stylesheet" href="~/assets/css/style.css">
-     
+    @RenderSection("Styles", required: false)
 </head>
 <body>
 <div id="global-loader">
@@ -240,29 +240,36 @@
                                 <li><a href="/Inventory/InventoryDetailList" class="active">Inventory List</a></li>
                             </ul>
                         </li>
-                        <li class="submenu">
+                        @* <li class="submenu">
                             <a href="javascript:void(0);"><img src="~/assets/img/icons/product.svg" alt="img"><span>Service</span> <span class="menu-arrow"></span></a>
                             <ul> 
                                 <li><a href="/Service/AddService">Add Service</a></li>
                                 <li><a href="/Service/ServiceDetailList" class="active">Service List</a></li>
                             </ul>
-                        </li>
+                        </li> *@
                         <li class="submenu">
                             <a href="javascript:void(0);"><img src="~/assets/img/icons/product.svg" alt="img"><span> Product</span> <span class="menu-arrow"></span></a>
-                            <ul>
-                                <li><a href="/Customer/Index" class="active">Customer</a></li>
-                                <li><a href="/Inventory/Index" class="active">Inventory</a></li>
-                                <li><a href="/Service/Index" class="active">Service</a></li>
+                            <ul> 
                                 <li><a href="/Product/ProductDetailList" class="active">Product List</a></li>
-                                <li><a href="/Product/AddProduct">Add Product</a></li>
+                                <li><a href="/Product/AddProduct">Add Product</a></li>  
+                                <li><a href="/Product/ImportProduct">Import Products</a></li>
+                                <li><a href="/Product/Barcode">Print Barcode</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="javascript:void(0);"><img src="~/assets/img/icons/product.svg" alt="img"><span> Category</span> <span class="menu-arrow"></span></a>
+                            <ul>
                                 <li><a href="/Category/CategoryList">Category List</a></li>
                                 <li><a href="/Category/AddCategory">Add Category</a></li>
                                 <li><a href="/Category/SubCategoryList">Sub Category List</a></li>
                                 <li><a href="/Category/AddSubCategory">Add Sub Category</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="javascript:void(0);"><img src="~/assets/img/icons/product.svg" alt="img"><span> Brand</span> <span class="menu-arrow"></span></a>
+                            <ul>
                                 <li><a href="/Category/BrandList">Brand List</a></li>
                                 <li><a href="/Category/AddBrand">Add Brand</a></li>
-                                <li><a href="/Product/ImportProduct">Import Products</a></li>
-                                <li><a href="/Product/Barcode">Print Barcode</a></li>
                             </ul>
                         </li>
                         <li class="submenu">
@@ -501,58 +508,6 @@
 <script src="~/assets/plugins/sweetalert/sweetalert2.all.min.js"></script>
 <script src="~/assets/plugins/sweetalert/sweetalerts.min.js"></script>
 
-<script src="~/assets/js/script.js"></script>
-
-   @* <script src="https://kendo.cdn.telerik.com/2023.2.718/mjs/kendo.grid.js" type="module"></script>
-    <script src="https://kendo.cdn.telerik.com/2023.2.718/mjs/kendo.all.js" type="module"></script>
-
-    <link href="https://kendo.cdn.telerik.com/themes/6.6.0/default/default-main.css" rel="stylesheet" />
-
-
-
-    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2023.1.117/styles/kendo.default-v2.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap" rel="stylesheet">
-*@
-    @*<script src="https://code.jquery.com/jquery-1.12.3.min.js"></script>
-    <script src="https://kendo.cdn.telerik.com/2023.1.117/js/jszip.min.js"></script>
-    <script src="https://kendo.cdn.telerik.com/2023.1.117/js/kendo.all.min.js"></script>*@
-
-    @*<script src="~/kendoui/js/kendo.all.min.js"></script>
-    <script src="~/kendoui/js/kendo.combobox.min.js"></script>
-
-    <script src="~/kendoui/js/sweetalert.min.js"></script>
-    <script src="~/kendoui/js/underscore-min.js"></script>
-    <script src="~/kendoui/js/moment.min.js"></script>
-    <script src="~/toastr/toastr.min.js"></script>
-    <!-- Block UI  JS Files-->
-    <script src="~/blockui/jquery.blockui.js"></script>
-    <script>
-        toastr.options = {
-            "closeButton": true,
-            "debug": false,
-            "newestOnTop": false,
-            "progressBar": false,
-            "positionClass": "toast-bottom-right",
-            "preventDuplicates": false,
-            "onclick": null,
-            "showDuration": "300",
-            "hideDuration": "1000",
-            "timeOut": "5000",
-            "extendedTimeOut": "1000",
-            "showEasing": "swing",
-            "hideEasing": "linear",
-            "showMethod": "fadeIn",
-            "hideMethod": "fadeOut"
-        }
-    </script>*@
-
-
-    @*<link href="~/kendoui/css/kendo.common-bootstrap.min.css" rel="stylesheet" />
-    <link href="~/kendoui/css/kendo.bootstrap.min.css" rel="stylesheet" />
-    <link href="~/kendoui/css/kendo.bootstrap.mobile.min.css" rel="stylesheet" />
-    <link href="~/toastr/toastr.css" rel="stylesheet" />*@
-
-
+<script src="~/assets/js/script.js"></script> 
 </body>
 </html>

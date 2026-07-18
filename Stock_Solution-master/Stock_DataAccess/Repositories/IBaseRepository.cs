@@ -21,6 +21,8 @@ namespace Stock_DataAccess.Repositories
         void DeletebyID(Expression<Func<T, bool>> predicate);
         void Add(T entity);
         void Add(List<T> entity);
+        void Update(T entity);
+        void UpdateRange(List<T> entity);
         void DeleteRange(IEnumerable<T> entitylist);
         int GetMaxId();
     }
@@ -40,7 +42,14 @@ namespace Stock_DataAccess.Repositories
         {
             _dbset.Add(entity);
         }
-        public void Add(List<T> entity)
+        public void Update(T entity)
+        {
+            _dbset.Update(entity);
+        }
+        public void UpdateRange(List<T> entity)
+        {
+            _dbset.UpdateRange(entity);
+        } public void Add(List<T> entity)
         {
             _dbset.AddRange(entity);
         }

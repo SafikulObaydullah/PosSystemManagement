@@ -15,10 +15,10 @@ namespace Stock_Client.Controllers
     {
         private readonly HttpClient _httpClient;
         private readonly ILogger<HomeController> _logger;  
-         public ProductController(ILogger<HomeController> logger)
+         public ProductController()//ILogger<HomeController> logger
          {
-            _logger = logger; 
-        }
+            // _logger = logger; 
+         }
 
         //public ProductController()
         //{
@@ -59,7 +59,27 @@ namespace Stock_Client.Controllers
 
             return View(GetallProduct());
          }
-         public List<ProductVM> GetProduct()
+        public List<ProductVM> GetProducts()
+        {
+            List<ProductVM> list = new List<ProductVM>();
+            using (var client = new HttpClient())
+            {
+                try
+                { 
+                    var result = client.GetAsync(baseUri).Result;
+                    if (result.IsSuccessStatusCode)
+                    {
+                        list = result.Content.ReadFromJsonAsync<List<ProductVM>>().Result;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Log error
+                }
+            }
+            return list.OrderBy(e => e.Name).ToList();
+        }
+        public List<ProductVM> GetProduct()
          {
             List<ProductVM> list = new List<ProductVM>();
             list = GetallProduct();

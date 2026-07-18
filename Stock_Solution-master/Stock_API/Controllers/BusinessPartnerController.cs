@@ -16,12 +16,12 @@ namespace Stock_API.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [EnableCors("Powersoft")]
-    public class PaymentMethodController : ControllerBase
+    public class BusinessPartnerController : ControllerBase
     {
         private IUnitofWork unitofWork;
         ModelsMessage modelsMessage;
         private readonly UserManager<ApplicationUser> _userManager;
-        public PaymentMethodController(IUnitofWork unitofWork, UserManager<ApplicationUser> userManager)
+        public BusinessPartnerController(IUnitofWork unitofWork, UserManager<ApplicationUser> userManager)
         {
             this.unitofWork = unitofWork;
             modelsMessage = new ModelsMessage();

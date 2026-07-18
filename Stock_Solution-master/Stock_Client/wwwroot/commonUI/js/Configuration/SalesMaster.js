@@ -256,6 +256,7 @@ function LoadInitalData() {
    });
 }
 function AddNew() {
+    console.log("Sales new");
    $('#staticBackdropLabel').text('Create New Institute');
    $('#btnSave').removeClass('btn btn-ghost-info active w-10');
    $('#spanParentID').html(0);

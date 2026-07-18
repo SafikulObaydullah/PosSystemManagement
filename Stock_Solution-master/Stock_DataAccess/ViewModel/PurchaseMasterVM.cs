@@ -76,4 +76,5 @@ namespace Stock_DataAccess.ViewModel
       //public virtual BusinessPartner? BusinessPartner { get; set; }
       //public List<PurchaseDetails>? PurchaseDetails { get; set; } = new List<PurchaseDetails>();
    }
+
 }

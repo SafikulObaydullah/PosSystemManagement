@@ -21,4 +21,12 @@ namespace Stock_DataAccess.ViewModel
       public int InBranchsId { get; set; }
       public string? InBranchName { get; set;}
    }
+    public class ApiResponse
+    {
+        public bool Success { get; set; }
+        public string Message { get; set; }
+        public string InvoiceNo { get; set; }
+        public object Data { get; set; }
+        public int Id { get; set; }
+    }
 }

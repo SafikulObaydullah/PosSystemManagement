@@ -551,7 +551,7 @@ namespace Stock_DataAccess.Models
         public int GrandTotal { get; set; }
         public string Status { get; set; }
     }
-    public class Supplier
+    public class Supplier : BaseDTO
     {
         public int Id { get; set; }
         public string SupplierName { get; set; }

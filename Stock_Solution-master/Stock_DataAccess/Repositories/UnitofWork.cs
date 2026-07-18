@@ -29,6 +29,7 @@ namespace Stock_DataAccess.Repositories
         private ITransactionMaster? _TransactionMasterRepository;
         private ISalesMasterRepository? _SalesMasterRepository;
         private ISalesRepository? _SalesRepository;
+        private ISupplierRepository? _SupplierRepository;
         private IDateTimeFormatRepository? _DateTimeFormatRepository;
         private IAccountRepo? _AccountRepo;
         private ILaptopRepository? _LaptopRepository;
@@ -245,6 +246,17 @@ namespace Stock_DataAccess.Repositories
                 return _SalesRepository;
             }
         }
+        public ISupplierRepository SupplierRepository
+        {
+            get
+            {
+                if (_SupplierRepository == null)
+                {
+                    _SupplierRepository = new SupplierRepository(_context);
+                }
+                return _SupplierRepository;
+            }
+        }
          
         public IDateTimeFormatRepository DateTimeFormatRepository
         {
@@ -386,6 +398,7 @@ namespace Stock_DataAccess.Repositories
         IVoucherRepository VoucherRepository { get; }
         ILoginModelRepository LoginModelRepository { get; }
         ICustomerReposity CustomerReposity { get; }
+        ISupplierRepository SupplierRepository { get; }
         ModelsMessage Save();
         //ModelsMessage Orderby();
     }

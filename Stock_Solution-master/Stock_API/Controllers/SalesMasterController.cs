@@ -121,7 +121,7 @@ namespace Stock_API.Controllers
       }
       [HttpPost("SaveSales")]
       public IActionResult SaveSales(Sales entity)
-    {
+      {
         //Sales obj = new Sales()
         //{
         //    SalesDate = entity.SalesDate,
